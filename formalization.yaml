@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: "Harmonious labellings of sufficiently large trees"
+  description: >-
+    Every sufficiently large finite tree with m edges admits a labelling of
+    its vertices by residues modulo m. Every residue occurs as a label and
+    distinct edges have distinct endpoint sums modulo m. In particular,
+    exactly one vertex label is repeated. The size threshold is uniform over
+    trees of all maximum degrees. This proves the asymptotic form of the
+    Graham–Sloane harmonious tree conjecture.
+  authors: ["Matija Bucic"]
+  responsible_maintainers: ["Matija Bucic"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C78", "05C05"]
+sources:
+  - title: "Graham–Sloane conjecture for large trees"
+    type: paper
+    id: "SHA-256 e3fe577b5a1e48571b7757f92e9b4db03e86f58293d22c2223c24e7ccf274ff1"
+    location: "Theorem 1.2 (thm:main)"
+    relationship: formalizes
+    note: >-
+      The manuscript was simplified during formal verification.
+      The statement of Theorem 1.2 remained unchanged.
+  - title: "On additive bases and harmonious graphs"
+    type: paper
+    authors: ["R. L. Graham", "N. J. A. Sloane"]
+    id: "doi:10.1137/0601045"
+    location: "https://doi.org/10.1137/0601045"
+    relationship: background
+    note: "Source of the conjecture for trees of every size."
+  - title: "On the Graham–Sloane harmonious labelling conjecture"
+    type: paper
+    authors: ["Alp Müyesser", "Alexey Pokrovskiy"]
+    id: "arXiv:2509.05280"
+    location: "https://arxiv.org/abs/2509.05280"
+    relationship: background
+    note: "Prior work on bounded-degree trees and rainbow bijections."
+related_formalizations: []
+status:
+  scope: >-
+    One compared theorem asserts the existence of an absolute size threshold
+    for harmonious labellings of finite trees. The threshold is measured in
+    vertices. The modulus is the number of edges. No bound on the maximum
+    degree is imposed. There is no numerical threshold or claim for every
+    tree size. The deliberate statement hole in Challenge.lean is excluded
+    from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Lean 4.36.0, Mathlib v4.36.0, local compilation, axiom inspection,
+        kernel replay and source comparison.
+  notes: >-
+    Matija Bucic supplied the problem and manuscript and directed the
+    formalization. ChatGPT contributed to the mathematical development.
+    OpenAI Codex developed the Lean proofs, compared the formal statement
+    with the manuscript and prepared the project. AI contributed substantially
+    to both the mathematical reasoning and the Lean code.
+fidelity:
+  divergences: >-
+    The Lean proof treats trees close to a star separately and uses a dense
+    exponent of 10^-9 in place of 10^-3. These choices add no hypotheses
+    to Theorem 1.2. The unrestricted rainbow bijection and linear integer
+    span results of Theorems 1.3 and 1.4 are outside the verified claim.
+review:
+  status: self-assessed
+  notes: >-
+    Codex checked the quantifiers, edge modulus, coverage and distinct-sum
+    conditions against Theorem 1.2 and inspected Lean's axiom reports.
+    No independent human review or claim of priority is asserted.
+alignment:
+  namespace: "PalomarHarmoniousTrees"
+  statements:
+    - source: "Theorem 1.2 (thm:main)"
+      lean: "PalomarHarmoniousTrees.sufficiently_large_trees_are_harmonious"
+      module: "Solution"
+      status: proved
+      note: "The proof is in HarmoniousTrees.sufficiently_large_trees_are_harmonious."
+acknowledgements: "The Lean and Mathlib communities."

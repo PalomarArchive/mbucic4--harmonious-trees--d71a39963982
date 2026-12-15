@@ -1,0 +1,6 @@
+/.lake/
+*.olean
+*.ilean
+*.ir
+*.ndjson
+.DS_Store
