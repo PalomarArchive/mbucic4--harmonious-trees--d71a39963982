@@ -2,12 +2,13 @@ version: v0.4
 project:
   name: "Harmonious labellings of sufficiently large trees"
   description: >-
-    Every sufficiently large finite tree with m edges admits a labelling of
-    its vertices by residues modulo m. Every residue occurs as a label and
-    distinct edges have distinct endpoint sums modulo m. In particular,
-    exactly one vertex label is repeated. The size threshold is uniform over
-    trees of all maximum degrees. This proves the asymptotic form of the
-    Graham–Sloane harmonious tree conjecture.
+    In 1980, Graham and Sloane conjectured that the vertices of every tree
+    with m edges can be labeled by the elements of ℤₘ, with one label used
+    twice, so that the sums of the labels at the ends of the edges are
+    distinct. Montgomery, Pokrovskiy and Sudakov obtained an approximate
+    version, and Müyesser and Pokrovskiy proved the conjecture for
+    sufficiently large trees of bounded maximum degree. We give a proposed
+    proof for all sufficiently large trees.
   authors: ["Matija Bucic"]
   responsible_maintainers: ["Matija Bucic"]
   license: "Apache-2.0"
